@@ -35,6 +35,7 @@
 
   function epCategory(ep) {
     const n = Number(ep.id);
+    if (ep.category === 'interview' || n >= 37) return 'interview';
     if (n >= 31) return 'bonus';
     if (n <= 7) return 'foundations';
     if (n <= 12 || n === 30) return 'transformers';
@@ -425,10 +426,23 @@
     const orbitLink = $('#link-orbit');
     if (ep.orbitLesson) {
       orbitLink.hidden = false;
+      orbitLink.textContent = '📖 Read full chapter';
       orbitLink.href = `index.html#learn/${ep.orbitLesson}`;
       $('#link-code').href = `practice.html?day=${Number(ep.orbitLesson)}`;
+    } else if (ep.orbitInterview !== undefined && ep.orbitInterview !== null) {
+      orbitLink.hidden = false;
+      orbitLink.textContent = '🎯 Open resume route';
+      orbitLink.href = `index.html#interview/${ep.orbitInterview}`;
+      $('#link-code').href = 'practice.html';
+    } else if (ep.orbitQuestion) {
+      orbitLink.hidden = false;
+      orbitLink.textContent = '💬 Open interview Q&A';
+      orbitLink.href = `index.html#questions/${ep.orbitQuestion}`;
+      $('#link-code').href = 'practice.html';
     } else {
-      orbitLink.hidden = true;
+      orbitLink.hidden = false;
+      orbitLink.textContent = '📖 Open Orbit notebook';
+      orbitLink.href = 'index.html#interview';
       $('#link-code').href = 'practice.html';
     }
 
@@ -627,7 +641,14 @@
     return;
   }
   const qs = new URLSearchParams(location.search);
-  const targetId = (qs.get('ch') || location.hash.replace(/^#ch-/, '') || store.lastId || '01').padStart(2, '0');
+  const initFilter = qs.get('filter');
+  if (initFilter && ['all', 'interview', 'foundations', 'transformers', 'rag', 'systems', 'bonus'].includes(initFilter)) {
+    filterKey = initFilter;
+    document.querySelectorAll('.fchip').forEach(c => c.classList.toggle('active', c.dataset.filter === filterKey));
+  }
+  const explicitTarget = qs.get('ch') || location.hash.replace(/^#ch-/, '');
+  const fallbackId = filterKey === 'interview' ? '37' : (store.lastId || '01');
+  const targetId = (explicitTarget || fallbackId).padStart(2, '0');
   const startIdx = EPISODES.findIndex(e => e.id === targetId);
   loadEpisode(startIdx >= 0 ? startIdx : 0, 0, false);
 })();
