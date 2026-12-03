@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0d131a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Orbit AI">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="icons/orbit-icon.svg">
+  <title>Orbit Watch · Animated Visual AI Chapters</title>
+  <link rel="stylesheet" href="reader/vendor/katex.min.css">
+  <link rel="stylesheet" href="watch.css">
+  <script defer src="reader/vendor/katex.min.js"></script>
+  <script defer src="watch-data/batch-1.js"></script>
+  <script defer src="watch-data/batch-2.js"></script>
+  <script defer src="watch-data/batch-3.js"></script>
+  <script defer src="watch-data/batch-4.js"></script>
+  <script defer src="watch-data/batch-5.js"></script>
+  <script defer src="watch-data/batch-6.js"></script>
+  <script defer src="watch.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="drawer-btn" class="icon-btn" aria-label="Open chapters list" aria-expanded="false">☰</button>
+      <a class="brand" href="index.html">◈ <span>orbit</span> <em>/ watch</em></a>
+    </div>
+    <div class="topbar-mid">
+      <span id="ep-counter" class="ep-counter">Ch 01 / 36</span>
+      <span id="watched-pill" class="watched-pill">0 / 36 watched</span>
+    </div>
+    <div class="topbar-right">
+      <button id="install-btn" class="pill-btn" title="Install on iPhone Home Screen">📲 App</button>
+      <a class="pill-btn" href="index.html">📖 Notebook</a>
+      <a class="pill-btn" href="practice.html">⌨️ Code</a>
+    </div>
+  </header>
+
+  <div class="shell">
+    <!-- Chapters Drawer / Sidebar -->
+    <aside id="drawer" class="drawer" aria-label="Visual chapters">
+      <div class="drawer-head">
+        <div>
+          <p class="eyebrow">36 VISUAL CHAPTERS</p>
+          <h2>Watch &amp; Understand</h2>
+        </div>
+        <button id="close-drawer" class="icon-btn mobile-only" aria-label="Close chapters">✕</button>
+      </div>
+      <div class="filter-row" id="filter-row">
+        <button class="fchip active" data-filter="all">All (36)</button>
+        <button class="fchip" data-filter="foundations">Foundations</button>
+        <button class="fchip" data-filter="transformers">Transformers</button>
+        <button class="fchip" data-filter="rag">RAG &amp; Agents</button>
+        <button class="fchip" data-filter="systems">Serving &amp; Tuning</button>
+        <button class="fchip" data-filter="bonus">Bonus Deep Dives</button>
+      </div>
+      <input id="ep-search" type="search" placeholder="Search chapter (attention, LoRA, vLLM…)" aria-label="Search chapters">
+      <div id="ep-list" class="ep-list"></div>
+    </aside>
+
+    <!-- Main Cinema / Shorts Stage -->
+    <main class="stage-wrap" id="stage-wrap">
+      <div class="player-card" id="player-card">
+        <!-- Segmented Scene Progress Bar -->
+        <div class="seg-bar" id="seg-bar" role="tablist" aria-label="Episode scenes"></div>
+
+        <!-- Episode Title Bar -->
+        <div class="ep-head">
+          <div class="ep-meta">
+            <span id="ep-badge" class="badge">Chapter 01</span>
+            <span id="ep-part" class="part-tag">Start here</span>
+            <span id="ep-duration" class="dur-tag">~3 min</span>
+          </div>
+          <h1 id="ep-title">Loading chapter…</h1>
+          <div class="scene-subhead">
+            <span id="scene-index" class="scene-num">Scene 1 / 6</span>
+            <strong id="scene-title"></strong>
+          </div>
+        </div>
+
+        <!-- Animated Visual Canvas / SVG Viewport -->
+        <div class="viewport" id="viewport" aria-live="polite">
+          <div id="visual-stage" class="visual-stage"></div>
+          <div id="formula-bar" class="formula-bar" hidden>
+            <div id="formula-math" class="formula-math"></div>
+            <div id="formula-note" class="formula-note"></div>
+          </div>
+        </div>
+
+        <!-- Synchronized Caption Box -->
+        <div class="caption-box" id="caption-box">
+          <p id="caption-text"></p>
+          <details class="script-details">
+            <summary>Full narrator script</summary>
+            <p id="narration-text"></p>
+          </details>
+        </div>
+
+        <!-- Playback & Navigation Controls -->
+        <div class="controls">
+          <div class="ctrl-group">
+            <button id="prev-scene" class="ctrl-btn" title="Previous scene (←)">⏮</button>
+            <button id="play-btn" class="play-btn" title="Play / Pause (Space)">▶ Play</button>
+            <button id="next-scene" class="ctrl-btn" title="Next scene (→)">⏭</button>
+          </div>
+          <div class="ctrl-group">
+            <button id="voice-btn" class="ctrl-btn active" title="Toggle voiceover narration">🔊 Voice</button>
+            <button id="speed-btn" class="ctrl-btn" title="Playback speed">1× Speed</button>
+            <button id="mark-watched" class="ctrl-btn" title="Mark chapter watched">✓ Watched</button>
+          </div>
+        </div>
+
+        <!-- Episode Footer: Next / Prev Episode + Deep Links -->
+        <div class="ep-footer">
+          <div class="ep-nav">
+            <button id="prev-ep" class="nav-ep-btn">↑ Prev chapter</button>
+            <button id="next-ep" class="nav-ep-btn primary">Next chapter ↓</button>
+          </div>
+          <div class="deep-links">
+            <a id="link-orbit" class="deep-link" href="index.html#learn/01">📖 Read full chapter</a>
+            <a id="link-code" class="deep-link" href="practice.html?day=1">⌨️ Code Lab</a>
+            <a class="deep-link" href="visual-map.html">🗺️ Visual Map</a>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- iPhone PWA Install Modal -->
+  <dialog id="install-modal" class="modal">
+    <div class="modal-head">
+      <h3>Install Orbit as an iPhone App</h3>
+      <button id="close-install" class="icon-btn" aria-label="Close">✕</button>
+    </div>
+    <p>Orbit runs as a full-screen standalone app on iPhone &amp; iPad — no App Store or Android phone needed, and watched chapters cache for offline study.</p>
+    <ol class="install-steps">
+      <li>Open this site in <strong>Safari</strong> on your iPhone.</li>
+      <li>Tap the <strong>Share</strong> button (square with an up arrow) at the bottom of Safari.</li>
+      <li>Scroll down and tap <strong>Add to Home Screen</strong>, then tap <strong>Add</strong>.</li>
+      <li>Launch <strong>Orbit AI</strong> from your Home Screen — it opens full-screen like a native app.</li>
+    </ol>
+    <p class="modal-note">Tip: You can swipe left/right between scenes and use ↑/↓ or Next Chapter to binge through episodes.</p>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
