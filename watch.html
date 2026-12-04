@@ -11,8 +11,11 @@
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="icon" type="image/svg+xml" href="icons/orbit-icon.svg">
   <title>Orbit Watch · Animated Visual AI Chapters</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap">
   <link rel="stylesheet" href="reader/vendor/katex.min.css">
-  <link rel="stylesheet" href="watch.css">
+  <link rel="stylesheet" href="watch.css?v=3">
   <script defer src="reader/vendor/katex.min.js"></script>
   <script defer src="watch-data/batch-1.js"></script>
   <script defer src="watch-data/batch-2.js"></script>
@@ -22,9 +25,22 @@
   <script defer src="watch-data/batch-6.js"></script>
   <script defer src="watch-data/batch-7.js"></script>
   <script defer src="watch-data/batch-8.js"></script>
-  <script defer src="watch.js?v=2"></script>
+  <script defer src="watch.js?v=3"></script>
 </head>
 <body>
+  <!-- Global SVG Filters for Excalidraw Hand-Drawn Sketchy Lines & 3B1B Glow -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
+    <defs>
+      <filter id="excalidraw-rough" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" result="noise" seed="3"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.6" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="b1b-glow" x="-15%" y="-15%" width="130%" height="130%">
+        <feGaussianBlur stdDeviation="2.4" result="blur"/>
+        <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>
+  </svg>
   <header class="topbar">
     <div class="topbar-left">
       <button id="drawer-btn" class="icon-btn" aria-label="Open chapters list" aria-expanded="false">☰</button>
@@ -110,7 +126,8 @@
             <button id="next-scene" class="ctrl-btn" title="Next scene (→)">⏭</button>
           </div>
           <div class="ctrl-group">
-            <button id="voice-btn" class="ctrl-btn active" title="Toggle voiceover narration">🔊 Voice</button>
+            <button id="style-btn" class="ctrl-btn active" title="Switch visual style (3Blue1Brown Studio / Excalidraw Sketchbook)">✨ 3B1B</button>
+            <button id="voice-btn" class="ctrl-btn active" title="Toggle neural voiceover narration">🔊 Voice</button>
             <button id="speed-btn" class="ctrl-btn" title="Playback speed">1× Speed</button>
             <button id="mark-watched" class="ctrl-btn" title="Mark chapter watched">✓ Watched</button>
           </div>

@@ -1,4 +1,4 @@
-const CACHE = 'orbit-pwa-v2';
+const CACHE = 'orbit-pwa-v3';
 const CORE = [
   './',
   './index.html',
