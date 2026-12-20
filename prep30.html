@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>30-Day Coding Prep · 63 LeetCode + AI/System/SQL Drills</title>
+  <link rel="icon" type="image/svg+xml" href="icons/orbit-icon.svg">
+  <link rel="stylesheet" href="prep30.css">
+  <script defer src="reader/vendor/marked.js"></script>
+  <script defer src="prep30-data/schedule.js"></script>
+  <script defer src="prep30-data/week1.js"></script>
+  <script defer src="prep30-data/week2.js"></script>
+  <script defer src="prep30-data/week3.js"></script>
+  <script defer src="prep30-data/week4.js"></script>
+  <script defer src="prep30.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <a class="back" href="index.html">← Orbit Dashboard</a>
+    <b class="title">🎯 30-Day Coding Prep</b>
+    <nav class="tabs" role="tablist" aria-label="Coding Prep Views">
+      <button id="tab-plan" role="tab" aria-selected="true" aria-controls="plan-view">📅 30-Day Plan</button>
+      <button id="tab-misses" role="tab" aria-selected="false" aria-controls="misses-view">🔁 Misses Log <span id="misses-badge" class="badge" hidden>0</span></button>
+      <button id="tab-mocks" role="tab" aria-selected="false" aria-controls="mocks-view">⏱ Mock Studio</button>
+    </nav>
+    <div class="timer-widget" aria-label="Interview countdown timer">
+      <select id="timer-preset" aria-label="Timer duration">
+        <option value="25" selected>25m</option>
+        <option value="30">30m</option>
+        <option value="45">45m</option>
+        <option value="90">90m</option>
+      </select>
+      <span id="timer-display" class="timer-display">25:00</span>
+      <button id="timer-toggle" class="mini-btn" title="Start or pause timer">▶</button>
+      <button id="timer-reset" class="mini-btn" title="Reset timer">↺</button>
+    </div>
+    <span id="py-status" class="pill">Runtime: standby</span>
+  </header>
+
+  <main id="plan-view" class="layout" role="tabpanel" aria-labelledby="tab-plan">
+    <aside class="side" id="side" aria-label="30-Day Problem Checklist">
+      <div class="filters">
+        <input id="q" type="search" placeholder="Search #146, Trie, SQL, RAG…" aria-label="Search problems">
+        <div class="row">
+          <select id="f-week" aria-label="Week">
+            <option value="">All Weeks</option>
+            <option value="1">Week 1 (Days 1–7)</option>
+            <option value="2">Week 2 (Days 8–14)</option>
+            <option value="3">Week 3 (Days 15–21)</option>
+            <option value="4">Week 4 (Days 22–30)</option>
+          </select>
+          <select id="f-diff" aria-label="Difficulty">
+            <option value="">Any Difficulty</option>
+            <option value="Easy">Easy</option>
+            <option value="Medium">Medium</option>
+            <option value="Hard">Hard</option>
+          </select>
+        </div>
+        <div class="row">
+          <select id="f-cat" aria-label="Category">
+            <option value="">All Categories</option>
+            <option value="LeetCode">LeetCode (Python)</option>
+            <option value="SQL">SQL (SQLite)</option>
+            <option value="AI / ML">AI / ML Drills</option>
+            <option value="RAG">RAG Drills</option>
+            <option value="System Design">System / Code Design</option>
+            <option value="Agent">Agent Coding</option>
+          </select>
+          <select id="f-status" aria-label="Status">
+            <option value="">All Status</option>
+            <option value="unsolved">Unsolved</option>
+            <option value="solved">Solved</option>
+            <option value="missed">In Misses Log</option>
+          </select>
+        </div>
+        <div class="filter-meta">
+          <span id="match-count" class="quiet" aria-live="polite"></span>
+          <button id="clear-filters" class="link-btn">Clear</button>
+        </div>
+        <div class="progress">
+          <div class="progress-row">
+            <span id="solved-count">0 / 75 solved</span>
+            <span id="lc-count" class="quiet">0 / 63 LC</span>
+          </div>
+          <div class="track"><i id="solved-fill"></i></div>
+        </div>
+      </div>
+      <div id="day-list" class="day-list"></div>
+    </aside>
+
+    <section class="work">
+      <div class="mobile-bar">
+        <button id="toggle-side" class="subtle">☰ 30-Day Checklist</button>
+      </div>
+
+      <details class="rules-banner">
+        <summary>Execution Rules &amp; Free LeetCode Tip · 90 min/day (25–30 min cap per Medium)</summary>
+        <ul>
+          <li><b>All 63 LeetCode problems here are free on LeetCode</b>—no Premium subscription required—and every problem below runs locally in your browser with full edge-case &amp; stress test suites (Python via Pyodide, SQL via built-in SQLite3).</li>
+          <li><b>Idiomatic Python:</b> Use <code>collections.Counter</code>, <code>defaultdict</code>, <code>deque</code>, <code>heapq</code>, and clean type hints.</li>
+          <li><b>Narrate before coding:</b> Spend 3–5 minutes clarifying constraints, brute force, optimal complexity, and edge cases.</li>
+          <li><b>3-Day Misses Log:</b> Any problem not solved cleanly in 25 minutes gets logged and re-coded from memory 3 days later.</li>
+        </ul>
+      </details>
+
+      <div class="prob-head">
+        <div>
+          <p class="eyebrow" id="p-meta"></p>
+          <h1 id="p-title">Select a problem</h1>
+        </div>
+        <div class="head-badges">
+          <span id="p-solved" class="solved" hidden>✓ Solved</span>
+          <a id="p-lc-link" class="subtle small-btn" href="#" target="_blank" rel="noopener noreferrer" hidden>LeetCode (Free) ↗</a>
+          <button id="btn-miss" class="subtle small-btn" title="Flag this problem for 3-day spaced re-coding">🔁 Log Miss</button>
+        </div>
+      </div>
+
+      <details class="narration-box" id="narration-box">
+        <summary>🗣 Pre-Code Narration Checklist (3–5 min before typing)</summary>
+        <div class="narration-checks">
+          <label><input type="checkbox" data-narr="constraints"> Clarified input bounds, types &amp; edge cases</label>
+          <label><input type="checkbox" data-narr="brute"> Stated brute-force baseline &amp; its complexity</label>
+          <label><input type="checkbox" data-narr="optimal"> Explained optimal pattern &amp; Big-O time/space</label>
+          <label><input type="checkbox" data-narr="walkthrough"> Dry-ran one non-trivial example by hand</label>
+        </div>
+      </details>
+
+      <div id="p-statement" class="statement"></div>
+
+      <div class="accordion-row">
+        <details class="panel-box" id="hints-box">
+          <summary>💡 Progressive Hints (<span id="hints-count">0</span>)</summary>
+          <ol id="p-hints" class="hints-list"></ol>
+        </details>
+
+        <details class="panel-box" id="tests-preview-box">
+          <summary>🧪 Inspect All Test Cases (<span id="tests-count">0</span>)</summary>
+          <div id="p-tests-preview" class="tests-preview"></div>
+        </details>
+      </div>
+
+      <div class="editor-wrap">
+        <div class="editor-bar">
+          <span id="editor-filename">solution.py</span>
+          <span class="hint">Tab = indent · Shift+Tab = outdent · ⌘/Ctrl+Enter = Run All Tests</span>
+        </div>
+        <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Code editor"></textarea>
+      </div>
+
+      <div class="actions">
+        <button id="run-tests" class="primary">▶ Run All Tests</button>
+        <button id="run-code" class="subtle">Run Code (Print Output)</button>
+        <button id="reset-code" class="subtle">↺ Reset Starter</button>
+        <button id="show-sol" class="subtle" aria-expanded="false" aria-controls="sol">📖 Reference Solution</button>
+        <button id="next-prob" class="subtle push-right">Next Problem →</button>
+      </div>
+
+      <div id="results" class="results" aria-live="polite"></div>
+
+      <section id="sol" class="solution-panel" hidden aria-label="Reference solution and pattern breakdown">
+        <div class="sol-head">
+          <div>
+            <h2>Pattern &amp; Reference Solution</h2>
+            <p id="sol-complexity" class="complexity-pill"></p>
+          </div>
+          <button id="copy-sol" class="subtle small-btn">Copy to Editor</button>
+        </div>
+        <div id="sol-explanation" class="sol-explanation"></div>
+        <h3>Idiomatic Reference Code</h3>
+        <pre class="sol"><code id="sol-code"></code></pre>
+      </section>
+    </section>
+  </main>
+
+  <main id="misses-view" class="panel-page" role="tabpanel" aria-labelledby="tab-misses" hidden>
+    <div class="page-head">
+      <div>
+        <h1>🔁 3-Day Misses Log</h1>
+        <p class="quiet">Any problem not solved cleanly in 25 minutes goes here and becomes due for a blind re-code from memory 3 days later.</p>
+      </div>
+      <button id="export-progress" class="subtle">⬇ Export Progress JSON</button>
+    </div>
+    <div id="misses-list" class="misses-grid"></div>
+  </main>
+
+  <main id="mocks-view" class="panel-page" role="tabpanel" aria-labelledby="tab-mocks" hidden>
+    <div class="page-head">
+      <div>
+        <h1>⏱ Timed Mock Studio</h1>
+        <p class="quiet">Practice Day 7, 14, 21, 29, and 30 review &amp; mock sessions with realistic interview timers.</p>
+      </div>
+    </div>
+    <div id="mocks-grid" class="mocks-grid"></div>
+  </main>
+</body>
+</html>

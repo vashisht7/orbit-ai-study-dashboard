@@ -1,10 +1,18 @@
-const CACHE = 'orbit-pwa-v4';
+const CACHE = 'orbit-pwa-v5';
 const CORE = [
   './',
   './index.html',
   './watch.html',
   './watch.css',
   './watch.js',
+  './prep30.html',
+  './prep30.css',
+  './prep30.js',
+  './prep30-data/schedule.js',
+  './prep30-data/week1.js',
+  './prep30-data/week2.js',
+  './prep30-data/week3.js',
+  './prep30-data/week4.js',
   './practice.html',
   './visual-map.html',
   './manifest.webmanifest',
