@@ -354,6 +354,20 @@ h1 { margin: 3px 0 0; font-size: 24px; line-height: 1.25; }
   font-size: 13.5px;
 }
 .panel-box summary { cursor: pointer; font-weight: 600; color: #c7d2fe; }
+.guide-box { border-color: rgba(56, 189, 248, .35); background: linear-gradient(135deg, rgba(56, 189, 248, .08), var(--panel)); }
+.guide-box > summary { color: #7dd3fc; }
+.guide-content { margin-top: 12px; display: grid; gap: 12px; color: #cbd5e1; }
+.guide-section h4 { margin: 0 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: #a5b4fc; }
+.guide-section p { margin: 0; line-height: 1.6; }
+.guide-steps { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.guide-trace { background: #0a0f1f; border: 1px solid var(--line); border-radius: 10px; padding: 10px 13px; font-family: var(--mono); font-size: 12.5px; white-space: pre-wrap; line-height: 1.55; color: #dbe4ff; margin: 0; overflow-x: auto; }
+.res-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.res-link { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 9px; font-size: 12.5px; font-weight: 600; text-decoration: none; border: 1px solid var(--line); background: var(--panel2); color: #e2e8f0; }
+.res-link:hover { border-color: var(--accent); background: rgba(129, 140, 248, .15); }
+.res-link.yt { border-color: rgba(248, 113, 113, .35); color: #fecaca; }
+.res-link.yt:hover { border-color: #f87171; background: rgba(248, 113, 113, .14); }
+.res-link.art { border-color: rgba(56, 189, 248, .35); color: #bae6fd; }
+.res-link.art:hover { border-color: #38bdf8; background: rgba(56, 189, 248, .14); }
 .hints-list { margin: 10px 0 2px; padding-left: 20px; color: #cbd5e1; }
 .hints-list li { margin: 6px 0; }
 .tests-preview { display: grid; gap: 8px; margin-top: 10px; max-height: 360px; overflow-y: auto; }

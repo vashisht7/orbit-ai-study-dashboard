@@ -18,6 +18,7 @@
 
   const SCHEDULE = window.PREP30_SCHEDULE || { weeks: [], days: [], rules: [] };
   const PROBLEMS = (window.PREP30_PROBLEMS || []).slice().sort((a, b) => a.day - b.day);
+  const GUIDES = window.PREP30_GUIDES || {};
   let cur = null;
 
   /* ---------------- Python + SQLite3 Harness (Web Worker) ---------------- */
@@ -446,6 +447,8 @@ onmessage = async ev => {
     $('#narration-box').open = false;
 
     $('#p-statement').innerHTML = renderMd(cur.statement);
+    renderGuide(cur);
+    $('#guide-box').open = false;
     $('#hints-count').textContent = String((cur.hints || []).length);
     $('#p-hints').innerHTML = (cur.hints || []).map(h => `<li>${renderMd(h)}</li>`).join('');
     $('#hints-box').open = false;
@@ -474,6 +477,39 @@ onmessage = async ev => {
     $('#side').classList.remove('open');
     if (pushHash && location.hash !== '#' + cur.id) history.pushState(null, '', '#' + cur.id);
     renderSidebar();
+  }
+
+  function renderGuide(p) {
+    const g = GUIDES[p.id];
+    const el = $('#p-guide');
+    if (!g) {
+      el.innerHTML = `<p class="quiet">Use the progressive hints below, or click <b>📖 Reference Solution</b> to view the full pattern breakdown.</p>`;
+      return;
+    }
+    const stepsHtml = (g.steps || []).map(s => `<li>${renderMd(s)}</li>`).join('');
+    const ytHtml = (g.youtube || []).map(v => `<a class="res-link yt" href="${esc(v.url)}" target="_blank" rel="noopener noreferrer">▶ ${esc(v.title)} ↗</a>`).join('');
+    const artHtml = (g.articles || []).map(a => `<a class="res-link art" href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">📄 ${esc(a.title)} ↗</a>`).join('');
+    el.innerHTML = `
+      <div class="guide-section">
+        <h4>🧠 Mental Model &amp; Intuition</h4>
+        <div>${renderMd(g.intuition || '')}</div>
+      </div>
+      <div class="guide-section">
+        <h4>🪜 Step-by-Step Blueprint (No Code Spoilers)</h4>
+        <ol class="guide-steps">${stepsHtml}</ol>
+      </div>
+      ${g.trace ? `<div class="guide-section">
+        <h4>🔍 Worked Dry-Run Trace</h4>
+        <pre class="guide-trace">${esc(g.trace)}</pre>
+      </div>` : ''}
+      ${ytHtml ? `<div class="guide-section">
+        <h4>🎥 YouTube Walkthroughs</h4>
+        <div class="res-grid">${ytHtml}</div>
+      </div>` : ''}
+      ${artHtml ? `<div class="guide-section">
+        <h4>📖 Free Visual Guides &amp; Articles</h4>
+        <div class="res-grid">${artHtml}</div>
+      </div>` : ''}`;
   }
 
   function updateMissButton() {
